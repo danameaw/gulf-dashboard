@@ -1111,3 +1111,209 @@ Gulf Dashboard Weekly Automation
 
   [abort] only 9/24 expected reports read (38%, floor is 60%) - nothing written.
           A week folder that is still filling looks exactly like this. Check the folder, or pass --allow-low-coverage if the week really is this sparse.
+============================================================
+Gulf Dashboard Weekly Automation
+============================================================
+  Week: 41/2026
+  Folder: C:\Users\danaya.th\Gulf\Engineering - Engineering Documents\00 Project Reports\2026\41_261014
+
+  [PRJ-001] LNG Terminal (GMTP) ... OK → GMTP-PCC-PM-WR-062_EPC Weekly Report [LNG Terminal].pdf
+       concerns=1, activities=20, plan=32.8%, actual=37.36%, scopes=3
+  [PRJ-002] GOE2-NWT3 ... OK → Executive_GOE2-NWT3 Construction Progress Report_Week55_10-16 OCT 2026.pdf
+       concerns=5, activities=20, plan=100.0%, actual=79.82%, scopes=4
+  [PRJ-003] GSPG-PTN ... OK → Executive-GSPG-GSPG-PTN Construction Progress Report_Week No.55_10-16 Oct 2026.pdf
+       concerns=7, activities=20, plan=95.78%, actual=75.51%, scopes=5
+  [PRJ-004] GSPG-STN ... PDF NOT FOUND
+  [PRJ-013] GCE ... OK → Project_GCE_Construction_weekly_report_10-16  Oct  2026 Rev.01.pdf
+       concerns=2, activities=1, plan=67.21%, actual=55.59%, discs=4
+  [PRJ-014] GSE ... OK → Project_GSE_Construction_weekly_report_11_18Oct2026 weekly 68.pdf
+       concerns=3, activities=4, plan=67.21%, actual=55.18%, discs=4
+  [PRJ-015] KKE ... OK → Project_KKE_Construction_weekly_report_ 11-17 Oct 2026 Weekly 40_compressed.pdf
+       concerns=0, activities=12, plan=71.45%, actual=59.37%, discs=4
+  [PRJ-016] MKP ... OK → Project_MKP_Construction_weekly_report__11-17 Oct 26 Weekly 40.pdf
+       concerns=7, activities=1, plan=60.44%, actual=54.8%, discs=4
+  [PRJ-017] MPE ... OK → Project_MPE_Construction_weekly_report_10-16 Oct 2026 Rev.00.pdf
+       concerns=2, activities=0, plan=50.62%, actual=48.84%, discs=4
+  [PRJ-018] PFP ... OK → Project_PFP_Construction_weekly_report_10-16 Oct 2026 Rev.00.pdf
+       concerns=3, activities=0, plan=59.5%, actual=50.61%, discs=4
+  [PRJ-019] PKP ... OK → Project_PKP_Construction_weekly_report_ 11-17 Oct 2026 Weekly 40_compressed.pdf
+       concerns=0, activities=5, plan=60.6%, actual=51.96%, discs=4
+  [PRJ-020] PSD ... OK → Project_PSD_Construction_weekly_report_ 11-17 Oct 2026 Weekly 40_compressed.pdf
+       concerns=0, activities=5, plan=67.21%, actual=53.93%, discs=4
+  [PRJ-021] PWW1 ... OK → Project_PWW1_Construction_weekly_report 11 - 17 October 2026.pdf
+       concerns=1, activities=2, plan=60.6%, actual=53.36%, discs=4
+  [PRJ-022] PWW2 ... OK → Project_PWW2_Construction_weekly_report 11 - 17 October 2026.pdf
+       concerns=0, activities=2, plan=50.62%, actual=51.25%, discs=4
+  [PRJ-023] TPP ... OK → Project_TPP_Construction_weekly_report_11-17 Oct 26 Weekly 40.pdf
+       concerns=7, activities=1, plan=67.21%, actual=58.38%, discs=4
+  [PRJ-024] TSE ... OK → Project_TSE_Construction_weekly_report_11_18Oct2026 weekly 68.pdf
+       concerns=3, activities=4, plan=71.45%, actual=57.47%, discs=4
+  [PRJ-026] Pak Beng ... OK → Pak Beng Hydroelectric Power Project Weekly Report 075.pdf
+       concerns=0, activities=7, plan=8.05%, actual=8.03%, discs=0
+  [PRJ-025] Pak Lay ... OK → PLHPP_Weekly Report No.71.pdf
+       concerns=0, activities=20, plan=6.36%, actual=8.18%, discs=0
+  [PRJ-005] LNE ... NOT DUE — FOLDER NOT FOUND (SOSB2026) — completed W40/2026
+  [PRJ-006] SSE ... NOT DUE — FOLDER NOT FOUND (SOSB2026) — completed W40/2026
+  [PRJ-007] SDCE ... NOT DUE — FOLDER NOT FOUND (SOSB2026) — completed W40/2026
+  [PRJ-027] TTT ... OK → CHANG-PM-WR-019-R0.pdf (+ manual override)
+       concerns=0, activities=1, plan=2.73%, actual=3.92%, discs=4
+  [PRJ-008] GULF AC8 ... OK → AC8 Construction Progress Weekly Report week No.61_ 10 Oct - 16 Oct 2026.pdf
+       concerns=0, activities=20, plan=84.12%, actual=53.88%, scopes=5
+  [PRJ-009] AL1 (Alpha 1) ... PDF NOT FOUND
+  [PRJ-010] AL2 (Alpha 2) ... PDF NOT FOUND
+  [PRJ-011] ECE ... OK → ECE Construction Progress Weekly Report No.66_Date 10 - 16 October 2026 R.0.pdf
+       concerns=0, activities=16, plan=98.8%, actual=95.5%, scopes=4
+  [PRJ-012] GULF_Wayu ... OK → WAYU Power Construction Progress Weekly Report No.66, date 10Oct-16Oct26.pdf
+       concerns=3, activities=14, plan=94.09%, actual=77.15%, scopes=2
+
+  Found:   21 projects
+  Missing: 3 projects: ['PRJ-004', 'PRJ-009', 'PRJ-010']
+  Not due: 3 projects: ['PRJ-005', 'PRJ-006', 'PRJ-007']
+
+  Validation: 0 FAIL, 7 WARN across 6 project(s)
+  [PRJ-001] LNG Terminal (GMTP)
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+  [PRJ-002] GOE2-NWT3
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+  [PRJ-003] GSPG-PTN
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+  [PRJ-025] Pak Lay
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+  [PRJ-008] GULF AC8
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+     WARN variance-large: variance -30.24% exceeds 25% - confirm this is real
+  [PRJ-011] ECE
+     WARN actual-went-backwards: cumulative actual fell 0.70% (96.2% -> 95.5%) - a misread, or a re-baseline worth noting
+  Coverage: 21/24 expected reports (88%)
+
+  Updating dashboard...
+  ✓ SEED_VERSION 2026-10-14.1047 → 2026-10-21.0958 (forces client refresh)
+  ✓ index.html updated (Week 41/2026)
+  ✓ Excel saved: C:\Users\danaya.th\OneDrive - Gulf\Documents\GitHub\gulf-dashboard\Gulf_Dashboard_W41_2026.xlsx
+  ✓ Pushed to GitHub
+
+  Done! Dashboard URL: https://danameaw.github.io/gulf-dashboard/
+============================================================
+============================================================
+Gulf Dashboard Weekly Automation
+============================================================
+  Week: 42/2026
+  Folder: C:\Users\danaya.th\Gulf\Engineering - Engineering Documents\00 Project Reports\2026\42_261021
+
+  [PRJ-001] LNG Terminal (GMTP) ... OK → GMTP-PCC-PM-WR-063_EPC Weekly Report [LNG Terminal].pdf
+  [gmtp matrix] Engineering: dropped, Var 90.9 does not match 82.92 - 5.69
+       concerns=0, activities=20, plan=33.25%, actual=37.89%, scopes=3
+  [PRJ-002] GOE2-NWT3 ... OK → Executive_GOE2-NWT3 Construction Progress Report_Week56_17-23 OCT 2026.pdf
+       concerns=5, activities=20, plan=null, actual=null, scopes=3
+  [PRJ-003] GSPG-PTN ... OK → Executive-GSPG-PTN Construction Progress Report_Week No.56_17-23 Oct 2026.pdf
+       concerns=6, activities=20, plan=96.28%, actual=80.06%, scopes=5
+  [PRJ-004] GSPG-STN ... PDF NOT FOUND
+  [PRJ-013] GCE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-014] GSE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-015] KKE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-016] MKP ... FOLDER NOT FOUND (iWTE)
+  [PRJ-017] MPE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-018] PFP ... FOLDER NOT FOUND (iWTE)
+  [PRJ-019] PKP ... FOLDER NOT FOUND (iWTE)
+  [PRJ-020] PSD ... FOLDER NOT FOUND (iWTE)
+  [PRJ-021] PWW1 ... FOLDER NOT FOUND (iWTE)
+  [PRJ-022] PWW2 ... FOLDER NOT FOUND (iWTE)
+  [PRJ-023] TPP ... FOLDER NOT FOUND (iWTE)
+  [PRJ-024] TSE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-026] Pak Beng ... OK → Pak Beng Hydroelectric Power Project Weekly Report 076.pdf
+       concerns=0, activities=6, plan=8.24%, actual=8.22%, discs=0
+  [PRJ-025] Pak Lay ... OK → PLHPP_Weekly Report No.72.pdf
+       concerns=0, activities=20, plan=6.53%, actual=8.26%, discs=0
+  [PRJ-005] LNE ... NOT DUE — PDF NOT FOUND — completed W40/2026
+  [PRJ-006] SSE ... NOT DUE — PDF NOT FOUND — completed W40/2026
+  [PRJ-007] SDCE ... OK → PBR8 (SDCE) Construction Progress Weekly Report No.56 date 17 - 23 Oct 2026.pdf
+       concerns=5, activities=8, plan=97.5%, actual=95.95%, scopes=4
+  [PRJ-027] TTT ... FOLDER NOT FOUND (TTT)
+  [PRJ-008] GULF AC8 ... PDF NOT FOUND
+  [PRJ-009] AL1 (Alpha 1) ... PDF NOT FOUND
+  [PRJ-010] AL2 (Alpha 2) ... PDF NOT FOUND
+  [PRJ-011] ECE ... OK → ECE Construction Progress Weekly Report No.67_Date 17 - 23 October 2026 R.2.pdf
+       concerns=0, activities=15, plan=98.9%, actual=95.84%, scopes=4
+  [PRJ-012] GULF_Wayu ... PDF NOT FOUND
+
+  Found:   7 projects
+  Missing: 18 projects: ['PRJ-004', 'PRJ-013', 'PRJ-014', 'PRJ-015', 'PRJ-016', 'PRJ-017', 'PRJ-018', 'PRJ-019', 'PRJ-020', 'PRJ-021', 'PRJ-022', 'PRJ-023', 'PRJ-024', 'PRJ-027', 'PRJ-008', 'PRJ-009', 'PRJ-010', 'PRJ-012']
+  Not due: 2 projects: ['PRJ-005', 'PRJ-006']
+
+  Validation: 4 FAIL, 5 WARN across 4 project(s)
+  [PRJ-001] LNG Terminal (GMTP)
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+  [PRJ-002] GOE2-NWT3
+     FAIL missing-pct: overall plan not found in the report
+     FAIL missing-pct: overall actual not found in the report
+     FAIL value-vanished: plan was 100.0% in PRJ-002_W41_2026 and is missing now - the pattern has most likely stopped matching
+     FAIL value-vanished: actual was 79.82% in PRJ-002_W41_2026 and is missing now - the pattern has most likely stopped matching
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+     WARN structure-shrank: 3 scopes now vs 4 last time
+  [PRJ-003] GSPG-PTN
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+  [PRJ-025] Pak Lay
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+
+  [strict] 4 FAIL finding(s) - stopping before any file is written.
+^C============================================================
+Gulf Dashboard Weekly Automation
+============================================================
+  Week: 43/2026
+  Folder: C:\Users\danaya.th\Gulf\Engineering - Engineering Documents\00 Project Reports\2026\43_261028
+
+  [PRJ-001] LNG Terminal (GMTP) ... OK → GMTP-PCC-PM-WR-064_EPC Weekly Report [LNG Terminal].pdf
+  [gmtp matrix] Engineering -2.10: dropped, Var 96.1 does not match 98.2 - 7.26
+       concerns=0, activities=20, plan=34.52%, actual=38.44%, scopes=3
+  [PRJ-002] GOE2-NWT3 ... OK → Executive_GOE2-NWT3 Construction Progress Report_Week57_24-30 OCT 2026.pdf
+       concerns=5, activities=18, plan=100.0%, actual=82.59%, scopes=4
+  [PRJ-003] GSPG-PTN ... OK → Executive-GSPG-PTN Construction Progress Report_Week No.57_24-30 Oct 2026.pdf
+       concerns=6, activities=20, plan=96.78%, actual=81.6%, scopes=5
+  [PRJ-004] GSPG-STN ... PDF NOT FOUND
+  [PRJ-013] GCE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-014] GSE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-015] KKE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-016] MKP ... FOLDER NOT FOUND (iWTE)
+  [PRJ-017] MPE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-018] PFP ... FOLDER NOT FOUND (iWTE)
+  [PRJ-019] PKP ... FOLDER NOT FOUND (iWTE)
+  [PRJ-020] PSD ... FOLDER NOT FOUND (iWTE)
+  [PRJ-021] PWW1 ... FOLDER NOT FOUND (iWTE)
+  [PRJ-022] PWW2 ... FOLDER NOT FOUND (iWTE)
+  [PRJ-023] TPP ... FOLDER NOT FOUND (iWTE)
+  [PRJ-024] TSE ... FOLDER NOT FOUND (iWTE)
+  [PRJ-026] Pak Beng ... OK → Pak Beng Hydroelectric Power Project Monthly Report 19.pdf
+       concerns=20, activities=0, plan=8.48%, actual=8.48%, discs=0
+  [PRJ-025] Pak Lay ... OK → Revised-PLHPP_Weekly Report No.73.pdf
+       concerns=0, activities=20, plan=6.71%, actual=8.55%, discs=0
+  [PRJ-005] LNE ... NOT DUE — FOLDER NOT FOUND (SOSB2026) — completed W40/2026
+  [PRJ-006] SSE ... NOT DUE — FOLDER NOT FOUND (SOSB2026) — completed W40/2026
+  [PRJ-007] SDCE ... NOT DUE — FOLDER NOT FOUND (SOSB2026) — completed W40/2026
+  [PRJ-027] TTT ... OK → CHANG-PM-WR-021-R0.pdf (+ manual override)
+       concerns=0, activities=1, plan=3.17%, actual=4.49%, discs=4
+  [PRJ-008] GULF AC8 ... PDF NOT FOUND
+  [PRJ-009] AL1 (Alpha 1) ... PDF NOT FOUND
+  [PRJ-010] AL2 (Alpha 2) ... PDF NOT FOUND
+  [PRJ-011] ECE ... OK → ECE Construction Progress Weekly Report No.68_Date 24 - 30 October 2026 R.1.pdf
+       concerns=0, activities=14, plan=99.05%, actual=96.26%, scopes=4
+  [PRJ-012] GULF_Wayu ... OK → WAYU Power Construction Progress Weekly Report No.68, date 24Oct-30Oct26.pdf
+       concerns=3, activities=20, plan=95.17%, actual=77.25%, scopes=2
+
+  Found:   8 projects
+  Missing: 16 projects: ['PRJ-004', 'PRJ-013', 'PRJ-014', 'PRJ-015', 'PRJ-016', 'PRJ-017', 'PRJ-018', 'PRJ-019', 'PRJ-020', 'PRJ-021', 'PRJ-022', 'PRJ-023', 'PRJ-024', 'PRJ-008', 'PRJ-009', 'PRJ-010']
+  Not due: 3 projects: ['PRJ-005', 'PRJ-006', 'PRJ-007']
+
+  Validation: 0 FAIL, 5 WARN across 5 project(s)
+  [PRJ-001] LNG Terminal (GMTP)
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+  [PRJ-003] GSPG-PTN
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+  [PRJ-026] Pak Beng
+     WARN content-truncated: concerns stopped at the 20-item cap - anything past that was dropped
+  [PRJ-025] Pak Lay
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+  [PRJ-012] GULF_Wayu
+     WARN content-truncated: activities stopped at the 20-item cap - anything past that was dropped
+
+  [abort] only 8/24 expected reports read (33%, floor is 60%) - nothing written.
+          A week folder that is still filling looks exactly like this. Check the folder, or pass --allow-low-coverage if the week really is this sparse.
