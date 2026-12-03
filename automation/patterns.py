@@ -130,12 +130,15 @@ TTT_AREA_ROW = re.compile(
     r'(?:^|\s)(Engineering|Procurement|Construction|Commiss\w+)\s+'
     r'(\d{1,3}(?:\.\d{1,3})?)\s+'
     r'(\d{1,3}(?:\.\d{1,3})?)\s+'
-    r'(\d{1,3}(?:\.\d{1,3})?)\s*'
-    r'(?:[+\-−]\s*\d{1,3}(?:\.\d{1,3})?|[-–—])\s*$',
+    r'(\d{1,3}(?:\.\d{1,3})?)'
+    # Var is unsigned when it is zero ("Procurement 40.48 1.65 1.65 0.00").
+    # An unsigned Var must be space-separated, or "41.15" could split into
+    # actual "41.1" plus Var "5".
+    r'(?:\s*[+\-−]\s*\d{1,3}(?:\.\d{1,3})?|\s*[-–—]|\s+\d{1,3}(?:\.\d{1,3})?)\s*$',
     re.I | re.M)
 TTT_OVERALL_ROW = re.compile(
     r'overall\s*progress\s+(?:\d{1,3}(?:\.\d{1,3})?)\s+'
-    r'(\d{1,3}(?:\.\d{1,3})?)\s+(\d{1,3}(?:\.\d{1,3})?)', re.I)
+    r'(\d{1,3}(?:\.\d{1,3})?)\s+(\d{1,3}(?:\.\d{1,3})?)', re.I)
 # Fallback: the label above the curve, same split-line shape as Pak Beng's.
 TTT_PLAN_ACTUAL = re.compile(
     r'plan/actual\s*[:：].{0,60}?'

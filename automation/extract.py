@@ -81,7 +81,9 @@ def _is_number(text):
 def _parse_pct(s):
     """Return float or None from a string that should be a percentage."""
     try:
-        v = float(str(s).strip().rstrip('%').strip())
+        # A trailing '*' is a footnote marker: MKP/TPP's W47/2026 tables wrote
+        # Construction plan as "28.46*" ("* Refer forecast progress").
+        v = float(str(s).strip().rstrip('%* '))
         if 0 <= v <= 100:
             # Patterns accept 3 decimals ("81.422%"); the dashboard keeps 2.
             return round(v, 2)
@@ -448,7 +450,20 @@ def extract_iwte_concerns_from_exec_summary(pdf_path):
 _IWTE_ROW_LABELS = {'engineering': 'Engineering', 'procurement': 'Procurement',
                     'construction': 'Construction', 'commissioning': 'Commissioning',
                     'overall': 'Overall'}
-_SIGNED_PCT = re.compile(r'^-?\d{1,3}(?:\.\d{1,3})?%?$')
+_SIGNED_PCT = re.compile(r'^-?\d{1,3}(?:\.\d{1,3})?%?\*?$')
+
+
+def _fix_upright_chars(page):
+    """
+    Mark plainly horizontal glyphs as upright. PFP's W45-W47/2026 table text
+    is drawn with a scaled matrix whose off-diagonal terms are -0.0, which
+    pdfplumber flags upright=False and then lays out as vertical text, one
+    character per line. Only glyphs with no rotation or shear are touched.
+    """
+    for c in page.chars:
+        a, b, cc, d = c['matrix'][:4]
+        if not c['upright'] and abs(b) < 1e-6 and abs(cc) < 1e-6 and a > 0 and d > 0:
+            c['upright'] = True
 
 
 def _iwte_rows_from_words(page, band=8):
@@ -497,6 +512,7 @@ def extract_progress_iwte(pdf):
     """
     with pdfplumber.open(pdf) as doc:
         for page in doc.pages:
+            _fix_upright_chars(page)
             text = page.extract_text() or ''
             tl = text.lower()
 
@@ -1781,6 +1797,12 @@ def extract_progress_ttt(pdf):
             text = page.extract_text() or ''
             if TTT_SCURVE_PAGE.search(text):
                 page_text = text
+                # WR-025 (W47/2026) pasted the whole chart and table as an
+                # image: the page's only real text is its title.
+                if not TTT_OVERALL_ROW.search(text) and page.images:
+                    ocr = _ocr_ttt_table(page)
+                    if ocr['plan'] is not None or ocr['disciplines']:
+                        return ocr
                 break
     if page_text is None:
         return empty
@@ -1807,6 +1829,104 @@ def extract_progress_ttt(pdf):
     if plan is None or actual is None:
         return {'plan': None, 'actual': None, 'disciplines': disciplines}
     return {'plan': plan, 'actual': actual, 'disciplines': disciplines}
+
+
+_TTT_OCR_ROW = re.compile(
+    r'(Engineering|Procurement|Construction|Commiss\w+|Overall\s*Progress)\W+'
+    r'(\d{1,3}(?:\.\d{1,2})?)\W+(\d{1,3}\.\d{2})\W+(\d{1,3}\.\d{2})\W+'
+    r'([+\-]?)\s*(\d{1,3}\.\d{2})', re.I)
+_TTT_OCR_CALLOUT = re.compile(r'(\d{1,3}\.\d{2})\s*%\s*[/|1l]\s*(\d{1,3}\.\d{2})\s*%')
+
+
+def _blank_rule_lines(img):
+    """White out long dark horizontal/vertical runs (table borders, chart
+    grid) — Tesseract drops whole rows of a ruled table otherwise."""
+    import numpy as np
+    from PIL import Image
+    a = np.array(img)
+    dark = a < 128
+    a[dark.mean(axis=1) > 0.5, :] = 255
+    a[:, dark.mean(axis=0) > 0.35] = 255
+    return Image.fromarray(a)
+
+
+def _ocr_ttt_table(page):
+    """
+    OCR the W.F. Accumulation table on TTT's S-Curve (Overall) page when the
+    page is an image. OCR misreads digits now and then ("6.70" -> "670",
+    "5.53" -> "9.93"), so nothing is taken on one read:
+      * a row counts only if its own figures agree: Act - Plan == Var;
+      * the table is read at several thresholds / layouts, and each row takes
+        the first read that passes that check;
+      * the Overall row must also match the "Plan/Actual: X% / Y%" callout
+        above the curve.
+    W.F. is never self-checked, so it is left out. Never raises.
+    """
+    empty = {'plan': None, 'actual': None, 'disciplines': {}}
+    try:
+        import pytesseract
+        tess_path = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+        if os.path.exists(tess_path):
+            pytesseract.pytesseract.tesseract_cmd = tess_path
+
+        dpi = 500
+        base = page.to_image(resolution=dpi).original.convert('L')
+        scale = dpi / 72.0
+
+        # Locate the table: from the "Accumulation" header down to the
+        # "Overall Progress" row, from that row's left edge to the page edge.
+        data = pytesseract.image_to_data(
+            base.point(lambda v: 255 if v > 140 else 0),
+            config='--psm 6', output_type=pytesseract.Output.DICT)
+        words = [(t.lower(), l, tp, w, h) for t, l, tp, w, h in zip(
+            data['text'], data['left'], data['top'], data['width'], data['height'])
+            if t.strip()]
+        # The chart title also says "Overall"; the table row is the one
+        # followed by "Progress".
+        overall = next((w for w, nxt in zip(words, words[1:])
+                        if w[0].startswith('overall') and nxt[0].startswith('progress')), None)
+        header = next((w for w in words if 'accumul' in w[0]), None)
+        if overall:
+            # ~1.6 in. from the header row to the Overall row at this scale.
+            top = (header[2] if header else overall[2] - int(1.6 * dpi)) - 30
+            # Discipline labels start left of the centred "Overall Progress".
+            box = (max(0, overall[1] - int(0.5 * dpi)), max(0, top),
+                   base.width, min(base.height, overall[2] + overall[4] + 40))
+            region = base.crop(box)
+        else:
+            region = base
+
+        rows, callouts = {}, []
+        full_text = pytesseract.image_to_string(base, config='--psm 6')
+        callouts += _TTT_OCR_CALLOUT.findall(full_text)
+        for thr in (140, 170, 200):
+            img = _blank_rule_lines(region.point(lambda v, t=thr: 255 if v > t else 0))
+            for psm in ('6', '4'):
+                text = pytesseract.image_to_string(img, config=f'--psm {psm}')
+                for name, _wf, p_s, a_s, sign, v_s in _TTT_OCR_ROW.findall(text):
+                    key = 'Overall' if name.lower().startswith('overall') \
+                        else TTT_DISC_CANON.get(name.lower(), name.title())
+                    if key in rows:
+                        continue
+                    p, a, v = float(p_s), float(a_s), float(v_s)
+                    v = -v if sign == '-' else v
+                    if p > 100 or a > 100 or abs((a - p) - v) > 0.011:
+                        continue
+                    rows[key] = {'plan': round(p, 2), 'actual': round(a, 2)}
+
+        disciplines = {k: v for k, v in rows.items()
+                       if k in ('Engineering', 'Procurement', 'Construction', 'Commissioning')}
+        plan = actual = None
+        ov = rows.get('Overall')
+        if ov and any(abs(float(cp) - ov['plan']) < 0.005 and abs(float(ca) - ov['actual']) < 0.005
+                      for cp, ca in callouts):
+            plan, actual = ov['plan'], ov['actual']
+        print(f"  [ttt OCR] overall={'%s/%s' % (plan, actual) if plan is not None else 'unconfirmed'}, "
+              f"disciplines={sorted(disciplines)}")
+        return {'plan': plan, 'actual': actual, 'disciplines': disciplines}
+    except Exception as e:
+        print(f"  [ttt OCR error] {e}")
+        return empty
 
 
 def extract_progress_hydro_paklay(pdf, search_dir=None):
@@ -1844,7 +1964,10 @@ def extract_progress_hydro_paklay(pdf, search_dir=None):
 # boxes ("Accumulative Planned/Achived Progress up to <week> =X.XX%") are
 # baked into the page's image content, so OCR misreads "Achieved" as
 # "Achived" fairly consistently — match both spellings.
-_PAKLAY_CHART_PAGE_TITLE = re.compile(r'construction\s+progress\s+curve', re.I)
+# W46/2026 renamed the page "2.4 Comprehensive progress curve" (beside new
+# Design / Procurement / Excavation curves, which must NOT match).
+_PAKLAY_CHART_PAGE_TITLE = re.compile(
+    r'(?:construction|comprehensive)\s+progress\s+curve', re.I)
 # The EPC keeps rewording these callouts: through W31/2026 they read
 # "Accumulative ... up to <week> =", at W32 they became plain
 # ("Planned Progress = 5.34%"), and at W34 they gained a new clause again
