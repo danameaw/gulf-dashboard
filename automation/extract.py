@@ -29,7 +29,7 @@ _BULLET   = re.compile(r'^[\-•\*\d]+[\.\)]\s*')
 _PAGE_NUM = re.compile(r'^\d+\s*$')
 _SKIP_LINE = re.compile(
     r'^(action|table of content|page|note:|concern to achieve|next milestone)', re.I)
-_PCT = r'(\d{1,3}(?:\.\d{1,2})?)'
+_PCT = r'(\d{1,3}(?:\.\d{1,3})?)'
 
 
 # ── Text utilities ────────────────────────────────────────────────────────────
@@ -75,7 +75,7 @@ def _extract_section(text, header_re, stop_re=None, max_lines=30):
 
 def _is_number(text):
     """True for a bare figure like '82.23' or '100.00' (no letters)."""
-    return bool(re.fullmatch(r'\d{1,3}(?:\.\d{1,2})?\s*%?', (text or '').strip()))
+    return bool(re.fullmatch(r'\d{1,3}(?:\.\d{1,3})?\s*%?', (text or '').strip()))
 
 
 def _parse_pct(s):
@@ -83,7 +83,8 @@ def _parse_pct(s):
     try:
         v = float(str(s).strip().rstrip('%').strip())
         if 0 <= v <= 100:
-            return v
+            # Patterns accept 3 decimals ("81.422%"); the dashboard keeps 2.
+            return round(v, 2)
     except (ValueError, AttributeError):
         pass
     return None
@@ -91,7 +92,7 @@ def _parse_pct(s):
 
 def _find_two_pcts_in_line(line):
     """Return (plan, actual) as floats if line contains exactly 2 pct-like numbers."""
-    nums = re.findall(r'\d{1,3}(?:\.\d{1,2})?', line)
+    nums = re.findall(r'\d{1,3}(?:\.\d{1,3})?', line)
     nums = [_parse_pct(n) for n in nums]
     nums = [n for n in nums if n is not None]
     if len(nums) >= 2:
@@ -444,6 +445,48 @@ def extract_iwte_concerns_from_exec_summary(pdf_path):
 
 # ── iWTE extractor ────────────────────────────────────────────────────────────
 
+_IWTE_ROW_LABELS = {'engineering': 'Engineering', 'procurement': 'Procurement',
+                    'construction': 'Construction', 'commissioning': 'Commissioning',
+                    'overall': 'Overall'}
+_SIGNED_PCT = re.compile(r'^-?\d{1,3}(?:\.\d{1,3})?%?$')
+
+
+def _iwte_rows_from_words(page, band=8):
+    """
+    Read the 9-column weekly table (label, weight, prev plan/actual/diff,
+    curr plan/actual/diff, next plan) from word positions, for a page whose
+    table has no ruling lines. A row's figures are the numbers within `band`
+    points vertically of its label, ordered left to right. Only a row with
+    all 8 figures is used, so a page laid out any other way returns None and
+    the caller falls through to its other readers.
+    """
+    words = page.extract_words()
+    labels = [w for w in words
+              if w['text'].lower() in _IWTE_ROW_LABELS and w['x0'] < page.width / 3]
+    discs, overall = {}, None
+    for lab in labels:
+        name = _IWTE_ROW_LABELS[lab['text'].lower()]
+        if name in discs or (name == 'Overall' and overall):
+            continue        # first row wins; later mentions are footnotes
+        nums = sorted((w for w in words
+                       if w['x0'] > lab['x1'] and abs(w['top'] - lab['top']) <= band
+                       and _SIGNED_PCT.match(w['text'])),
+                      key=lambda w: w['x0'])
+        if len(nums) != 8:
+            continue
+        p = _parse_pct(nums[IWTE_CURR_PLAN_COL - 1]['text'])
+        a = _parse_pct(nums[IWTE_CURR_ACTUAL_COL - 1]['text'])
+        if p is None or a is None:
+            continue
+        if name == 'Overall':
+            overall = (p, a)
+        else:
+            discs[name] = {'plan': p, 'actual': a}
+    if len(discs) < 3 or overall is None:
+        return None
+    return {'plan': overall[0], 'actual': overall[1], 'disciplines': discs}
+
+
 def extract_progress_iwte(pdf):
     """
     iWTE weekly report: find the page with the Weekly Progress table.
@@ -515,6 +558,14 @@ def extract_progress_iwte(pdf):
                     return {'plan': overall_plan, 'actual': overall_actual,
                             'disciplines': disciplines}
 
+            # ── Fallback: same 9-column table, rebuilt from word positions ──
+            # PFP's W43/2026 report drew this table without ruling lines, so
+            # extract_tables() found nothing. Its figures also sit ~4px below
+            # their row label, so extract_text() splits every row in two.
+            found = _iwte_rows_from_words(page)
+            if found:
+                return found
+
             # ── Fallback: text regex (older iWTE format with 2-col table) ───
             discs = {}
             overall_plan = overall_actual = None
@@ -563,7 +614,7 @@ def _parse_gmtp_overall_row(text):
     """
     for line in text.split('\n'):
         if _GMTP_OVERALL_ROW.match(line.strip()) and '%' in line:
-            nums = [_parse_pct(n) for n in re.findall(r'\d{1,3}(?:\.\d{1,2})?', line)]
+            nums = [_parse_pct(n) for n in re.findall(r'\d{1,3}(?:\.\d{1,3})?', line)]
             nums = [n for n in nums if n is not None]
             if len(nums) >= 6:
                 plan, actual = nums[-4], nums[-3]
@@ -591,7 +642,7 @@ def _parse_gmtp_overall_row(text):
 # and table cells carry no percent signs, so a wider window costs no precision.
 _GMTP_PLAN_ACTUAL_CALLOUT = re.compile(
     r'plan\s*/\s*actual\s*:?[\s\S]{0,120}?'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%\s*/\s*(\d{1,3}(?:\.\d{1,2})?)\s*%', re.I)
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%\s*/\s*(\d{1,3}(?:\.\d{1,3})?)\s*%', re.I)
 
 
 # Every "3.2 S-Curve" page carries a numbered heading ("3.2.6 Engineering")
@@ -1303,7 +1354,7 @@ def _extract_solar_from_exec_summary(pdf):
                     # than losing the scope entirely.
                     if plan_v is None:
                         m = re.search(
-                            r'overall\s*progress\s*(?:is\s+)?(\d{1,3}(?:\.\d{1,2})?)\s*%',
+                            r'overall\s*progress\s*(?:is\s+)?(\d{1,3}(?:\.\d{1,3})?)\s*%',
                             cell_text, re.I)
                         if m:
                             plan_v = actual_v = _parse_pct(m.group(1))
@@ -1805,10 +1856,10 @@ _PAKLAY_CHART_PAGE_TITLE = re.compile(r'construction\s+progress\s+curve', re.I)
 # words ("PlannedProgress = 4.95 %" is a real W33 read) or adds before '%'.
 _PAKLAY_OCR_PLANNED  = re.compile(
     r'(?:accumulative\s*)?planned\s*progress\s*[^=\n]{0,30}=\s*'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%', re.I)
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%', re.I)
 _PAKLAY_OCR_ACHIEVED = re.compile(
     r'(?:accumulative\s*)?achi(?:e)?ved\s*progress\s*[^=\n]{0,30}=\s*'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%', re.I)
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%', re.I)
 
 
 def _ocr_paklay_scurve(search_dir):

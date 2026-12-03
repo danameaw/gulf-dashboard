@@ -37,8 +37,11 @@ IWTE_PAGE_EXCLUDE = re.compile(r'monthly progress status|cumulative\s+monthly', 
 IWTE_CURR_PLAN_COL   = 5
 IWTE_CURR_ACTUAL_COL = 6
 
-# Matches a % value like 40.47 or 100.00 or 0.00
-PCT = r'(\d{1,3}(?:\.\d{1,2})?)'
+# Matches a % value like 40.47 or 100.00 or 0.00. Every pattern in this file
+# and extract.py allows up to THREE decimals: NWT3's W42/2026 report wrote
+# "81.422%", and a two-decimal pattern stops at "81.42", then fails on the "2"
+# before "%". Plan and actual both came out null. _parse_pct rounds to 2.
+PCT = r'(\d{1,3}(?:\.\d{1,3})?)'
 
 # Row patterns in iWTE weekly table
 IWTE_ROWS = {
@@ -125,18 +128,18 @@ GMTP_ROWS = {
 TTT_SCURVE_PAGE = re.compile(r's-?curve\s*\(\s*overall\s*\)', re.I)
 TTT_AREA_ROW = re.compile(
     r'(?:^|\s)(Engineering|Procurement|Construction|Commiss\w+)\s+'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s+'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s+'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*'
-    r'(?:[+\-−]\s*\d{1,3}(?:\.\d{1,2})?|[-–—])\s*$',
+    r'(\d{1,3}(?:\.\d{1,3})?)\s+'
+    r'(\d{1,3}(?:\.\d{1,3})?)\s+'
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*'
+    r'(?:[+\-−]\s*\d{1,3}(?:\.\d{1,3})?|[-–—])\s*$',
     re.I | re.M)
 TTT_OVERALL_ROW = re.compile(
-    r'overall\s*progress\s+(?:\d{1,3}(?:\.\d{1,2})?)\s+'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s+(\d{1,3}(?:\.\d{1,2})?)', re.I)
+    r'overall\s*progress\s+(?:\d{1,3}(?:\.\d{1,3})?)\s+'
+    r'(\d{1,3}(?:\.\d{1,3})?)\s+(\d{1,3}(?:\.\d{1,3})?)', re.I)
 # Fallback: the label above the curve, same split-line shape as Pak Beng's.
 TTT_PLAN_ACTUAL = re.compile(
     r'plan/actual\s*[:：].{0,60}?'
-    r'(\d{1,3}(?:\.\d{1,2})?)%\s*/\s*(\d{1,3}(?:\.\d{1,2})?)%',
+    r'(\d{1,3}(?:\.\d{1,3})?)%\s*/\s*(\d{1,3}(?:\.\d{1,3})?)%',
     re.I | re.S)
 # The report writes "Commissoining"; the dashboard wants the real word.
 TTT_DISC_CANON = {'commissoining': 'Commissioning', 'commissioning': 'Commissioning',
@@ -188,8 +191,8 @@ SOLAR_PREV_WEEK = re.compile(r'previous week activities', re.I)
 # ("stands at42.99%"), which would otherwise silently fail to match.
 SOLAR_PROGRESS  = re.compile(
     r'(overall|engineering|procurement|construction)\s+(?:project\s+)?progress\s+stands\s+at\s*'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%\s+against\s+the\s+planned\s+progress\s+of\s*'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%',
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%\s+against\s+the\s+planned\s+progress\s+of\s*'
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%',
     re.I)
 
 # PTN/STN-style: "Overall project progress 58.26% compared to plan at 82.19%"
@@ -197,8 +200,8 @@ SOLAR_PROGRESS  = re.compile(
 SOLAR_PROGRESS_ALT = re.compile(
     r'(overall|engineering|procurement|construction|civil|electrical)\s+'
     r'(?:project\s+|pre-civil\s+|construction\s+|work\s+)?progress\s+'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%\s+compared\s+to\s+plan\s+at\s+'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%',
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%\s+compared\s+to\s+plan\s+at\s+'
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%',
     re.I)
 
 # SSE/LNE/SDCE-style (executive summary Site Progress cell).
@@ -213,9 +216,9 @@ SOLAR_PROGRESS_ALT = re.compile(
 SOLAR_PROGRESS_SUMMARY = re.compile(
     r'(overall|construction|commissioning|civil|electrical|engineering|procurement)\s*'
     r'progress\s*(?:is\s+)?'           # "progress" then optional "is"
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%\s*'
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%\s*'
     r'(?:/\s*Plan\s*at|vs\s+plan|against\s+plan)\s*'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%',
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%',
     re.I)
 
 # Scope detection from page text (title line)
@@ -245,8 +248,8 @@ SOLAR_SCOPE_COMM  = re.compile(r'fiber|communication|itl|กบศ', re.I)
 WIND_SCURVE_PAGE = re.compile(r'overall progress s-?curve\s*\(([^)]+)\)', re.I)
 WIND_DISC_ROW    = re.compile(
     r'^(engineering|procurement|construction|commissioning|overall)\s+'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%\s+'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%',
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%\s+'
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%',
     re.I | re.M)
 
 # Scope name normalization for Wind
@@ -277,20 +280,20 @@ WIND_SCOPE_MAP = {
 
 WIND_EXEC_PLAN_THEN_ACTUAL = re.compile(
     r'(overall\s+project|construction)\s+progress\s*[\r\n]+\s*-\s*plan\s*=\s*'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%\s*[\r\n]+\s*-\s*actual\s*=\s*'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%', re.I)  # groups: label, plan, actual
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%\s*[\r\n]+\s*-\s*actual\s*=\s*'
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%', re.I)  # groups: label, plan, actual
 
 WIND_EXEC_ACTUAL_THEN_PLAN = re.compile(
-    r'overall\s+progress\s+actual\s*=\s*(\d{1,3}(?:\.\d{1,2})?)\s*%,?\s*'
-    r'[\r\n]+\s*-?\s*overall\s+progress\s+plan\s*=\s*(\d{1,3}(?:\.\d{1,2})?)\s*%',
+    r'overall\s+progress\s+actual\s*=\s*(\d{1,3}(?:\.\d{1,3})?)\s*%,?\s*'
+    r'[\r\n]+\s*-?\s*overall\s+progress\s+plan\s*=\s*(\d{1,3}(?:\.\d{1,3})?)\s*%',
     re.I)  # groups: actual, plan
 
 WIND_EXEC_DELTA = re.compile(
-    r'(construction|overall)\s+progress\s*=\s*(\d{1,3}(?:\.\d{1,2})?)\s*%\s*'
-    r'(delayed|ahead)\s*(\d{1,3}(?:\.\d{1,2})?)\s*%', re.I)  # label, actual, direction, delta
+    r'(construction|overall)\s+progress\s*=\s*(\d{1,3}(?:\.\d{1,3})?)\s*%\s*'
+    r'(delayed|ahead)\s*(\d{1,3}(?:\.\d{1,3})?)\s*%', re.I)  # label, actual, direction, delta
 
 WIND_EXEC_INLINE = re.compile(
-    r'progress\s*(\d{1,3}(?:\.\d{1,2})?)\s*%\s*\(\s*plan\s*(\d{1,3}(?:\.\d{1,2})?)\s*%',
+    r'progress\s*(\d{1,3}(?:\.\d{1,3})?)\s*%\s*\(\s*plan\s*(\d{1,3}(?:\.\d{1,3})?)\s*%',
     re.I)  # groups: actual, plan
 
 # AC8: "Overall progress\nActual 33.51 %\nPlan 66.02%\n(Delay 32.51%)" — Actual
@@ -298,8 +301,8 @@ WIND_EXEC_INLINE = re.compile(
 # ("Construction progress 74.99%\nPlan 11.00%\n(Ahead 63.99%)").
 WIND_EXEC_ACTUAL_NEWLINE_PLAN = re.compile(
     r'(overall|construction)\s+progress\s*\n?\s*(?:actual\s*)?'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%\s*\n\s*plan\s*'
-    r'(\d{1,3}(?:\.\d{1,2})?)\s*%', re.I)  # groups: label, actual, plan
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%\s*\n\s*plan\s*'
+    r'(\d{1,3}(?:\.\d{1,3})?)\s*%', re.I)  # groups: label, actual, plan
 
 # Wayu CBOP: "Progress54.65%(Plan 54.83.69%, -0.18%)" — the explicit Plan
 # figure is sometimes corrupted in the source report itself (a stray extra
@@ -310,8 +313,8 @@ WIND_EXEC_ACTUAL_NEWLINE_PLAN = re.compile(
 # (delta = actual - plan, confirmed against Substation's clean equivalent
 # cell where both the explicit Plan and the derived one already agree).
 WIND_EXEC_PROGRESS_DELTA = re.compile(
-    r'progress\s*(\d{1,3}(?:\.\d{1,2})?)\s*%\s*\([^,]*,\s*'
-    r'(-?\d{1,3}(?:\.\d{1,2})?)\s*%\)', re.I)  # groups: actual, delta (actual - plan)
+    r'progress\s*(\d{1,3}(?:\.\d{1,3})?)\s*%\s*\([^,]*,\s*'
+    r'(-?\d{1,3}(?:\.\d{1,3})?)\s*%\)', re.I)  # groups: actual, delta (actual - plan)
 
 # Scope-column header keywords for the Wind Executive Summary table. 'pcz'
 # and 'siemens' are used (not the ambiguous 'bop'/'substation') since they
@@ -345,7 +348,7 @@ WIND_EXEC_SCOPE_COL_NAMES = {
 # lone tick label, which never has a slash after it.
 PAKBENG_PLAN_ACTUAL = re.compile(
     r'plan/actual\s*[：:].{0,60}?'
-    r'(\d{1,3}(?:\.\d{1,2})?)%\s*/\s*(\d{1,3}(?:\.\d{1,2})?)%',
+    r'(\d{1,3}(?:\.\d{1,3})?)%\s*/\s*(\d{1,3}(?:\.\d{1,3})?)%',
     re.I | re.S)
 PAKBENG_CUM_PLANNED = re.compile(
     r'cum\.?\s*progress\s*[-–]\s*planned[^\n]*?(\d{1,3}\.\d{2})%\s*$', re.I | re.M)
@@ -361,7 +364,7 @@ PAKBENG_CUM_ACTUAL  = re.compile(
 #          or "overall progress ... X.XX% ... Y.YY%"
 
 PAKLAY_PROGRESS = re.compile(
-    r'physical\s+progress.*?(\d{1,3}(?:\.\d{1,2})?)%.*?(\d{1,3}(?:\.\d{1,2})?)%',
+    r'physical\s+progress.*?(\d{1,3}(?:\.\d{1,3})?)%.*?(\d{1,3}(?:\.\d{1,3})?)%',
     re.I)
 
 # ── Solar projects whose Executive Summary "Site Progress" row is the
