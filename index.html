@@ -580,7 +580,7 @@ const PROJECTS = [
 // Progress data store: key = "projectId_week"
 // Each entry: { plan, actual, concerns:[], activities:[], disciplineData:{} }
 // ── AUTO: MISSING REPORTS ──
-const MISSING_REPORTS_BY_WEEK = {"W24_2026":["PRJ-027"],"W25_2026":["PRJ-001","PRJ-027","PRJ-009","PRJ-010","PRJ-011"],"W26_2026":["PRJ-008","PRJ-009","PRJ-010","PRJ-011","PRJ-012"],"W27_2026":["PRJ-008"],"W28_2026":["PRJ-026"],"W29_2026":["PRJ-008"],"W30_2026":["PRJ-008"],"W31_2026":["PRJ-008"],"W32_2026":["PRJ-008","PRJ-009"],"W33_2026":["PRJ-008","PRJ-009","PRJ-010"],"W34_2026":["PRJ-006","PRJ-009"],"W35_2026":["PRJ-006","PRJ-009"],"W36_2026":["PRJ-005","PRJ-006"],"W37_2026":["PRJ-005","PRJ-006"],"W38_2026":["PRJ-002","PRJ-004","PRJ-005","PRJ-006","PRJ-008","PRJ-010","PRJ-012"],"W39_2026":["PRJ-005","PRJ-006"],"W40_2026":["PRJ-004","PRJ-009","PRJ-010","PRJ-012"],"W41_2026":["PRJ-004","PRJ-009","PRJ-010"],"W42_2026":["PRJ-004","PRJ-009","PRJ-010"]};
+const MISSING_REPORTS_BY_WEEK = {"W24_2026":["PRJ-027"],"W25_2026":["PRJ-001","PRJ-027","PRJ-009","PRJ-010","PRJ-011"],"W26_2026":["PRJ-008","PRJ-009","PRJ-010","PRJ-011","PRJ-012"],"W27_2026":["PRJ-008"],"W28_2026":["PRJ-026"],"W29_2026":["PRJ-008"],"W30_2026":["PRJ-008"],"W31_2026":["PRJ-008"],"W32_2026":["PRJ-008","PRJ-009"],"W33_2026":["PRJ-008","PRJ-009","PRJ-010"],"W34_2026":["PRJ-006","PRJ-009"],"W35_2026":["PRJ-006","PRJ-009"],"W36_2026":["PRJ-005","PRJ-006"],"W37_2026":["PRJ-005","PRJ-006"],"W38_2026":["PRJ-002","PRJ-004","PRJ-005","PRJ-006","PRJ-008","PRJ-010","PRJ-012"],"W39_2026":["PRJ-005","PRJ-006"],"W40_2026":["PRJ-004","PRJ-009","PRJ-010","PRJ-012"],"W41_2026":["PRJ-004","PRJ-009","PRJ-010"],"W42_2026":["PRJ-004","PRJ-009","PRJ-010"],"W43_2026":["PRJ-004"]};
 // ── END MISSING REPORTS ──
 
 // ── AUTO: REPORT DATES ──
@@ -588,7 +588,7 @@ const MISSING_REPORTS_BY_WEEK = {"W24_2026":["PRJ-027"],"W25_2026":["PRJ-001","P
 // written by run.py. updateWeekLabel() below prefers this over the Jan-1 +
 // (week-1)*7-days approximation, which drifts from the actual report period
 // since this dashboard's week numbering isn't the ISO week number.
-const REPORT_DATES_BY_WEEK = {"W28_2026":"2026-07-15","W29_2026":"2026-07-22","W30_2026":"2026-07-29","W31_2026":"2026-08-05","W32_2026":"2026-08-12","W33_2026":"2026-08-19","W34_2026":"2026-08-26","W35_2026":"2026-09-02","W36_2026":"2026-09-09","W37_2026":"2026-09-16","W38_2026":"2026-09-23","W39_2026":"2026-09-30","W40_2026":"2026-10-07","W41_2026":"2026-10-14","W42_2026":"2026-10-21"};
+const REPORT_DATES_BY_WEEK = {"W28_2026":"2026-07-15","W29_2026":"2026-07-22","W30_2026":"2026-07-29","W31_2026":"2026-08-05","W32_2026":"2026-08-12","W33_2026":"2026-08-19","W34_2026":"2026-08-26","W35_2026":"2026-09-02","W36_2026":"2026-09-09","W37_2026":"2026-09-16","W38_2026":"2026-09-23","W39_2026":"2026-09-30","W40_2026":"2026-10-07","W41_2026":"2026-10-14","W42_2026":"2026-10-21","W43_2026":"2026-10-28"};
 // ── END REPORT DATES ──
 
 // ── AUTO: PROJECT SCHEDULE ──
@@ -616,7 +616,7 @@ function saveData() {
 // (e.g. to today's date) whenever a manual data correction ships; on the
 // next load this drops the visitor's entire cached progressData so every
 // seedIfEmpty() call below re-applies fresh from this file.
-const SEED_VERSION = '2026-11-05.1701';
+const SEED_VERSION = '2026-12-03.0936';
 if (localStorage.getItem('gulfSeedVersion') !== SEED_VERSION) {
   progressData = {};
   localStorage.setItem('gulfSeedVersion', SEED_VERSION);
@@ -1413,6 +1413,599 @@ function seedIfEmpty(key, data) {
     progressData[key] = data;
   }
 }
+
+
+// ── Week 43/2026 — AUTO-GENERATED ──
+// ── LNG Terminal (GMTP) (PRJ-001) Week 43 — auto-extracted
+seedIfEmpty('PRJ-001_W43_2026', {
+  plan: 34.52, actual: 38.44,
+  scopes: {
+    'LNG Tank Area': {
+      plan: 40.72, actual: 45.93,
+      disciplines: {
+        'Engineering': { plan: 84.39, actual: 90.1, wf: 3.41 },
+        'Procurement': { plan: 66.0, actual: 67.34, wf: 21.95 },
+        'Construction': { plan: 31.29, actual: 37.61, wf: 74.64 }
+      }
+    },
+    'BOP & Utility Area': {
+      plan: 37.85, actual: 41.93,
+      disciplines: {
+        'Engineering': { plan: 83.18, actual: 91.4, wf: 5.69 },
+        'Procurement': { plan: 41.68, actual: 44.93, wf: 63.06 },
+        'Construction': { plan: 21.87, actual: 26.87, wf: 31.25 }
+      }
+    },
+    'Marine Area': {
+      plan: 12.19, actual: 13.68,
+      disciplines: {
+        'Construction': { plan: 5.45, actual: 7.23, wf: 92.74 }
+      }
+    }
+  },
+  disciplines: {
+      'Commissioning': { plan: 0.0, actual: 0.0 },
+      'Engineering': { plan: 85.17, actual: 91.75 },
+      'Procurement': { plan: 44.47, actual: 47.5 },
+      'Construction': { plan: 22.76, actual: 27.72 }
+    },
+  concerns: [],
+  activities: ['[LNG Tank] Tank 101: Post- tensioning Work for outer wall 11th',
+    '[LNG Tank] Tank 101: Wall rebar pre-fabrication and installation work for outer wall 11th',
+    '[LNG Tank] Tank 101: DOKA system formwork setting and installation for wall 11th',
+    '[LNG Tank] Tank 101: Vapor vertical plate installation for wall 11th',
+    '[LNG Tank] Tank 101: Pouring Concrete for outer wall 11th (Plan : 23.Nov.)',
+    '[LNG Tank] Tank 102: Post- tensioning Work for outer wall 10th',
+    '[LNG Tank] Tank 102: Wall rebar pre-fabrication and installation work for outer wall 10th',
+    '[LNG Tank] Tank 102: DOKA system formwork setting and installation for wall 10th',
+    '[LNG Tank] Tank 102: Vapor vertical plate installation for wall 10th',
+    '[LNG Tank] Tank 102: Support C-Channel installation for wall 10th',
+    '[LNG Tank] Tank 102: Pouring Concrete for outer wall 10th (Plan : 6.Nov.)',
+    '[LNG Tank] Tank 101: Roof Plate arrangement (NDT / Painting)',
+    '[LNG Tank] Tank 101: Runway Beam Installation (Welding)',
+    '[LNG Tank] Tank 101: Roof Nozzle Installation (Fit-up / Welding)',
+    '[LNG Tank] Tank 101: Installation of Scaffolding Planks for Support Anchor Channel Work',
+    '[LNG Tank] Tank 102: Roof Plate arrangement (Fit-up / Welding / Grinding)',
+    '[LNG Tank] Tank 102: Runway Beam Installation (Welding)',
+    '[LNG Tank] Tank 102: Large Opening Stage Installation (Fabrication / Fit-up / Welding)',
+    '[LNG Tank] Shop Area: WN Laydown Area Organization / Unloading Materials',
+    '[LNG Tank] Shop Area: Compression Ring Fabrication (Fit-up / Welding / Grinding / NDT)'],
+});
+
+// ── GOE2-NWT3 (PRJ-002) Week 43 — auto-extracted
+seedIfEmpty('PRJ-002_W43_2026', {
+  plan: 100.0, actual: 82.59,
+  scopes: {
+    'GUE': {
+      plan: 100.0, actual: 82.59,
+      disciplines: {
+        'Construction': { plan: 100.0, actual: 82.59 }
+      }
+    },
+    'Siemens': { plan: 100.0, actual: 89.57 },
+    '115kV T/L': { plan: 100.0, actual: 93.54 },
+    'Comm/Fiber': { plan: 93.78, actual: 85.68 }
+  },
+  concerns: ['[PV Farm (GUE)] Expedite delivery materials for MT & PV module.',
+    '[PV Farm (GUE)] Expedite mobilize worker & tools for I-V Curve',
+    '[Substation (SIEMENS)] Expedite manpower for finishing work.',
+    '[115kV Transmission Line (PEA, FEC)] Expedite cable laying.',
+    '[115kV Transmission Line (PEA, FEC)] This work will impact the SCOD.'],
+  activities: ['[PV Farm (GUE)] Install Mounting Structure 695 of 768 table, 10 Construction inspected 637 table, 82.94%.',
+    '[PV Farm (GUE)] Install PV Module 71,006 of 84,500 ea, inspected 417 table, 54.30%. 0 Jan',
+    '[PV Farm (GUE)] MC4 crimp 1,084 of 3,025 string.',
+    '[PV Farm (GUE)] I-V Curve test 461 of 3,025 string.',
+    '[PV Farm (GUE)] ISO Test & Plug 457 of 3,025 string.',
+    '[PV Farm (GUE)] Loop Test 4 of 8 Unit Sub.',
+    '[Substation (SIEMENS)] Substation & Control Building : End to Progress Execu End test with EGAT, Function test, finishing work.',
+    '[Substation (SIEMENS)] Switchyard : Cable arrangement.',
+    '[Substation (SIEMENS)] Office Building & Store Building : M&E work.',
+    '[Substation (SIEMENS)] Road : Continued subbase and concrete pave.',
+    '[115kV Transmission Line (PEA, FEC)] Foundation 749 of 749 nos. tive Summar',
+    '[115kV Transmission Line (PEA, FEC)] Concrete pole 738 of 744 nos.',
+    '[115kV Transmission Line (PEA, FEC)] Mono Pole 33 of 33 nos.',
+    '[115kV Transmission Line (PEA, FEC)] Top pole 694 of 744 nos.',
+    '[115kV Transmission Line (PEA, FEC)] AAC 400 mm2 102,600 of 140,166 m.',
+    '[115kV Transmission Line (PEA, FEC)] OHGW 35 mm2 17,100 of 24,402 m.',
+    '[115kV Transmission Line (PEA, FEC)] Resonance Test',
+    '[Communication / Fiber (กบศ, ITL)] Communication test, Relay y as Protection test.'],
+});
+
+// ── GSPG-PTN (PRJ-003) Week 43 — auto-extracted
+seedIfEmpty('PRJ-003_W43_2026', {
+  plan: 96.78, actual: 81.6,
+  scopes: {
+    'GUE': {
+      plan: 96.78, actual: 81.6,
+      disciplines: {
+        'Procurement': { plan: 100.0, actual: 98.55 },
+        'Construction': { plan: 100.0, actual: 76.23 }
+      }
+    },
+    'Siemens': { plan: 100.0, actual: 94.23 },
+    '115kV T/L': { plan: 100.0, actual: 100.0 },
+    'Add Bay': { plan: 100.0, actual: 100.0 },
+    'Comm/Fiber': { plan: 100.0, actual: 100.0 }
+  },
+  concerns: ['[PV Farm (GUE)] Site Security Issue preventing overtime work on holidays (Friday).',
+    '[PV Farm (GUE)] To expedite electrical work and fulfill the manpower increase commitment.',
+    '[PV Farm (GUE)] To expedite civil work for unit sub.',
+    '[PV Farm (GUE)] Commissioning work delayed due to construction area not being handed over.',
+    '[Substation (SIEMENS)] Site Security Issue preventing overtime work on holidays (Friday).',
+    '[Substation (SIEMENS)] To expedite Civil and M&E Electrical work.'],
+  activities: ['[PV Farm (GUE)] Civil :',
+    '[PV Farm (GUE)] Unit substation: Plastering work, Miscellaneous work and Stair handrail installation. T▪ 1Guar0dhouse:C Blocko wall innstallastiont anrd plausterincg. t',
+    '[PV Farm (GUE)] Fence type C: Foundation work and backfill.',
+    '[PV Farm (GUE)] Electrical :',
+    '[PV Farm (GUE)] PV Mounting installation.',
+    '[PV Farm (GUE)] PV Module installation. 10 Jan',
+    '[PV Farm (GUE)] DC cable installation, test and MC4 termination.',
+    '[PV Farm (GUE)] LV cable installation and termination.',
+    '[PV Farm (GUE)] MV cable installation and termination',
+    '[PV Farm (GUE)] Control cable installation.',
+    '[PV Farm (GUE)] Weather station installation.',
+    '[PV Farm (GUE)] Commissioning :',
+    '[PV Farm (GUE)] I-V Curve, ISO test, Loop test and Open circuit test',
+    '[PV Farm (GUE)] Back energization unit TS02-2, TS03-1, TS03-2 and TS03-3',
+    '[PV Farm (GUE)] EMU 200A Configuration and device set IP at TS03-1',
+    '[PV Farm (GUE)] First Synchronization',
+    '[Substation (SIEMENS)] Civil :',
+    '[Substation (SIEMENS)] Control building: downspout installation, Floor epoxy. i▪oOffnice buildPing: Prlastoering agnd Crerameic tilse wosrk.',
+    '[Substation (SIEMENS)] Store & Guardhouse: Masonry block work.',
+    '[Substation (SIEMENS)] Switchyard: Back filling, Fence and gutter work.'],
+});
+
+// ── GCE (PRJ-013) Week 43 — auto-extracted
+seedIfEmpty('PRJ-013_W43_2026', {
+  plan: 70.52, actual: 57.49,
+  disciplines: {
+      'Engineering': { plan: 99.77, actual: 88.61 },
+      'Procurement': { plan: 97.59, actual: 91.6 },
+      'Construction': { plan: 53.76, actual: 30.75 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: ['BOP civil work delay from schedule.',
+    'ZJ workers is insufficient for the mechanical workload'],
+  activities: ['Back Energize on 20 Jan 2027'],
+});
+
+// ── GSE (PRJ-014) Week 43 — auto-extracted
+seedIfEmpty('PRJ-014_W43_2026', {
+  plan: 70.52, actual: 57.72,
+  disciplines: {
+      'Engineering': { plan: 99.77, actual: 88.72 },
+      'Procurement': { plan: 97.59, actual: 91.6 },
+      'Construction': { plan: 53.76, actual: 30.53 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: ['Detail drawing of (Lift Sump) at Holding pond & Emergency pond',
+    'Architecture drawing for Main Building and BOP (Updated)'],
+  activities: ['Pouring concrete Wall bunker EL.+14.00 to EL.+18.30',
+    'Boiler : Finished install water wall and continue prepare to install superheater tube.',
+    'FGT area: Install bag filter body and reaction tower shell.',
+    'STG : Pouring concrete for Slab EL.+7.30 : Pouring concrete for Column,Beam and Slab EL.+12.30 : Turbine deck – Pouring concrete Beam and Slab EL.+7.30 m. : Architecture work at Electrical rm.,Mezzanine cable rm.,DCS rm.'],
+});
+
+// ── KKE (PRJ-015) Week 43 — auto-extracted
+seedIfEmpty('PRJ-015_W43_2026', {
+  plan: 74.95, actual: 61.24,
+  disciplines: {
+      'Engineering': { plan: 99.62, actual: 88.91 },
+      'Procurement': { plan: 100.0, actual: 92.48 },
+      'Construction': { plan: 62.28, actual: 38.39 },
+      'Commissioning': { plan: 0.8, actual: 0.0 }
+    },
+  concerns: [],
+  activities: ['Bunker building: Pouring concrete for surrounding area Slab 4th FL (+13.80 EL) . (Target 15 Nov 26)',
+    'Tipping hall: Completion of concrete Lean for flat slab. (Target 10 Nov 26)',
+    'STG Building → Completion of concrete pouring for Slab (EL +0.25 m.) (Target 15Nov 26) → Completion of concrete pouring for Slab floor4 +12.30 m (Target Slab 18Nov26) → Turbine Deck handover by 19 Nov 26 → Corbel handover for crane installation by 10 Dec 26 → Roof Completion by 12 Feb 27',
+    'Turbine & Generator : On deck by 20 Nov 26',
+    'BOP: → Diesel oil system (Tank, Pump, Piping & Equipment, Fire Protection) Stary by 6 Nov – 17 Dec 26',
+    'Manhole & Duct bank: Completion of Manhole for priority 1 (Target 25 Oct 26)',
+    'Transmission line 22 kV: Inspection and Testing of FRTU and SF6 (Targeted 6 Nov 26)'],
+});
+
+// ── MKP (PRJ-016) Week 43 — auto-extracted
+seedIfEmpty('PRJ-016_W43_2026', {
+  plan: 63.07, actual: 56.66,
+  disciplines: {
+      'Engineering': { plan: 99.54, actual: 88.72 },
+      'Procurement': { plan: 94.04, actual: 88.18 },
+      'Construction': { plan: 38.74, actual: 31.3 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: ['ZH has not issued PO to MV installation subcontractor',
+    'Electrical and piping materials are being delivered behind the installation schedule.',
+    'Underground works are delayed due to insufficient skilled manpower',
+    'Civil work manpower shortage',
+    'Expedite CEEC procurement of piping, instrumentation, and firefighting materials to ensure delivery to site by 30 November.',
+    'Expedite ZH management’s selection of the electrical works subcontractor, as the agreed timeline with the Owner/OE has been exceeded.'],
+  activities: ['Back energize'],
+});
+
+// ── MPE (PRJ-017) Week 43 — auto-extracted
+seedIfEmpty('PRJ-017_W43_2026', {
+  plan: 52.98, actual: 50.79,
+  disciplines: {
+      'Engineering': { plan: 98.97, actual: 88.72 },
+      'Procurement': { plan: 84.05, actual: 86.13 },
+      'Construction': { plan: 23.65, actual: 18.66 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: ['ZJ workers is insufficient for the mechanical workload.'],
+  activities: [],
+});
+
+// ── PFP (PRJ-018) Week 43 — auto-extracted
+seedIfEmpty('PRJ-018_W43_2026', {
+  plan: 63.34, actual: 52.73,
+  disciplines: {
+      'Engineering': { plan: 99.23, actual: 88.06 },
+      'Procurement': { plan: 93.39, actual: 87.88 },
+      'Construction': { plan: 36.56, actual: 21.92 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: ['Offen rainfall flood water is affecting working time.',
+    'BOP civil work delay from schedule.',
+    'ZJ workers is insufficient for the mechanical workload.'],
+  activities: [],
+});
+
+// ── PKP (PRJ-019) Week 43 — auto-extracted
+seedIfEmpty('PRJ-019_W43_2026', {
+  plan: 63.34, actual: 53.34,
+  disciplines: {
+      'Engineering': { plan: 99.54, actual: 88.53 },
+      'Procurement': { plan: 94.04, actual: 88.18 },
+      'Construction': { plan: 39.43, actual: 23.03 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: ['Concrete Ground beam +0.25 Targeted date 28 Oct 26, Pouring Concrete Beam &  Ref. page 14',
+    'Slab +3.7',
+    'FGT: Pouring Concrete Ground Slab',
+    'BOP: Demin Water Treatment Concrete Column, Fire Pump Shelter Pile Cutting and Lean Concrete Foundation, Cooling Chemical Feed Pile Cutting and Lean Concrete Foundation, Diesel Oil Tank Pile Cutting and Lean Concrete Foundation, CEMs & Stack Pile Driving Pile Cutting and Lean Concrete Foundation,Pile Cutting and Lean Concrete Foundation, TransformerConcrete Foundation Targeted date 3 Nov 26Administration Foundation Work Warehouse and Maintenance Workshop BuildingFoundation Work',
+    'CW Pipe : Excavation Start by 12 Nov 26→Support CW pipe start pre-cast by 15 Nov 26'],
+  activities: ['Rebar Foundation -1.7 100% Complete, Rebar Foundation +0.0 Ongoing, Rebar Wall and Column Ongoing Demin Water',
+    'Treatment Concrete Foundation 100% Complete, Fire Pump Shelter Pile Driving 100% Complete, Cooling Chemical',
+    'Bunker Building: Concrete Wall & Column +5.45 to +8.00 ; Targeted date 2 Nov 26 Feed Pile Driving 100% Complete Excavation for Foundation work Ongoing, Diesel Oil Tank Pile Driving 100%',
+    'Surrounding Area: Pouring Concrete Foundation ; Targeted date 3 Nov 26 Complete, CEMs & Stack Excavation for Foundation work 100% Complete, Administration Building Excavation for',
+    'Tipping Hall : Pile Driving; Targeted date 9 Nov 26 Foundation Work Ongoing, Warehouse & Maintenance Workshop Building Excavation for Foundation Work Ongoing,',
+    'Boiler Island: CE : Pouring Concrete Slab TransformerRebar & Formwork Foundation 75% Ongoing ME : Hydrotest Boiler ; Target Date 22 Dec 26',
+    'ManholePriority 1: Rebar base 7/8 Set 87.5% Ongoing, Concrete base 4/8 Set 50% Ongoing',
+    'STG & ECB: Pouring Concrete Column +3.75 Targeted date 25 Oct 26, Pouring Concrete Ground beam +0.25 Targeted date 28 Oct 26, Pouring Concrete Beam & AREA OF CONCERN : Ref. page 14 Slab +3.7',
+    'FGT: Pouring Concrete Ground Slab',
+    'BOP: Demin Water Treatment Concrete Column, Fire Pump Shelter Pile Cutting and Lean Concrete Foundation, Cooling Chemical Feed Pile Cutting and Lean Concrete Foundation, Diesel Oil Tank Pile Cutting and Lean Concrete Foundation, CEMs & Stack Pile Driving Pile Cutting and Lean Concrete Foundation,Pile Cutting and Lean Concrete Foundation, TransformerConcrete Foundation Targeted date 3 Nov 26Administration Foundation Work Warehouse and Maintenance Workshop BuildingFoundation Work',
+    'CW Pipe : Excavation Start by 12 Nov 26→Support CW pipe start pre-cast by 15 Nov 26'],
+});
+
+// ── PSD (PRJ-020) Week 43 — auto-extracted
+seedIfEmpty('PRJ-020_W43_2026', {
+  plan: 70.52, actual: 55.62,
+  disciplines: {
+      'Engineering': { plan: 99.77, actual: 88.68 },
+      'Procurement': { plan: 97.59, actual: 91.6 },
+      'Construction': { plan: 53.76, actual: 25.29 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: [],
+  activities: ['2 Mechanical : Reaction Tower 52% ongoing, Dust Collector 52% ongoing',
+    'Bunker Building: Concrete Wall +8.0to 12.45 ; Target Pouring Concrete date 2-',
+    'STG Concrete Beam +3.7 95% Ongoing, Rebar Column EL.+7.30 95.65% Ongoing, Formwork Column Nov-26 EL.+7.30 86.96% Ongoing, Concrete Column EL.+7.30 86.96% Ongoing, Turbine Deck Beam & Column',
+    'Surrounding Area Concrete Ground Beam Ongoing, Rebar & Formwork Column +12.30 59.09% Ongoing, Concrete Column +12.30 59.09% Ongoing',
+    'Tipping Hall Pile Driving Target date 12-Nov-26',
+    'BOP : Cooing Tower Concrete Column 72.92% Ongoing, Concrete Wall 15% Ongoing Service Water',
+    'Boiler Island: CE: Backfill before slab work on ground (Z1-Z6),Pouring concrete Tank Asphalt Surface 100% Complete Demin Water Treatment Rebar & Formwork Foundation 100% Reuse water pool Complete Fire Pump Shelter Rebar & Formwork Ground Beam & Slab Ongoing, Chemical Feed Building ME : Hydrotest Boiler ; Target Date 15 Dec 26 Lean Concrete 60% Ongoing TransformerRebar & Formwork Pedestal 100% Complete, Concrete Pedestal',
+    'FGT : Pouring Concrete Slab +3.70 50% Ongoing, Rebar & Formwork Wall Ongoing Administration Building Pile Cutting 65% Ongoing Lean',
+    'STG & ECB: Concrete Column +7.30,+12.30 Concrete Foundation 62.96% Ongoing Warehouse & Maintenance Workshop Pile Cutting Ongoing Cems &',
+    'BOP : Cooling Tower Pouring Concrete Column Target Date 10-Nov-26, Concrete Stack Pile Driving 100% Complete Wall Target Date 10-Nov-26 Fire Pump Shelter Ground Beam & Slab Target Date 7-',
+    'ManholePriority 1: Rebar base & wall 9/9 Set 100% Complete Nov-26 Demin Water Treatment Foundation Work Target Date 2-Nov-26',
+    'Transmission line 22 kV: Completed Disconnecting switch, Lightning arrester, Crossarm spun Transformer Concrete Wall & Pedestal Warehouse & Maintenance Workshop'],
+});
+
+// ── PWW1 (PRJ-021) Week 43 — auto-extracted
+seedIfEmpty('PRJ-021_W43_2026', {
+  plan: 63.34, actual: 55.36,
+  disciplines: {
+      'Engineering': { plan: 99.54, actual: 88.83 },
+      'Procurement': { plan: 94.04, actual: 88.18 },
+      'Construction': { plan: 39.43, actual: 28.02 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: ['Pre-Treatment Plant Machine and drawing',
+    'Welder for Boiler structure still not enough'],
+  activities: ['Completion of refuse bunker up to 35.55m elevation - Refuse Bunker',
+    'Work Foundation at Boiler, FGT, STG area'],
+});
+
+// ── PWW2 (PRJ-022) Week 43 — auto-extracted
+seedIfEmpty('PRJ-022_W43_2026', {
+  plan: 52.98, actual: 53.32,
+  disciplines: {
+      'Engineering': { plan: 98.97, actual: 88.36 },
+      'Procurement': { plan: 84.05, actual: 86.13 },
+      'Construction': { plan: 23.65, actual: 25.08 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: ['(Accumulative)',
+    '(Start record 19 February 26 –Excavation)',
+    'Manpower for Boiler Installation not enough'],
+  activities: ['Work foundation at Bunker Building',
+    'Work Foundation at STG area, BOP Lot2'],
+});
+
+// ── TPP (PRJ-023) Week 43 — auto-extracted
+seedIfEmpty('PRJ-023_W43_2026', {
+  plan: 70.52, actual: 60.84,
+  disciplines: {
+      'Engineering': { plan: 99.77, actual: 88.45 },
+      'Procurement': { plan: 97.59, actual: 91.6 },
+      'Construction': { plan: 53.76, actual: 38.39 },
+      'Commissioning': { plan: 0.0, actual: 0.0 }
+    },
+  concerns: ['ZH has not issued PO to MV installation subcontractor',
+    'Electrical and piping materials are being delivered behind the installation schedule.',
+    'Underground works are delayed due to insufficient skilled manpower',
+    'Civil work manpower shortage',
+    'Expedite CEEC procurement of piping, instrumentation, and firefighting materials to ensure delivery to site by 30 November.',
+    'Expedite CEEC and ZH management’s selection of the electrical works and sheet pile subcontractor, as the agreed timeline with the Owner/OE has been exceeded..'],
+  activities: ['Back energize'],
+});
+
+// ── TSE (PRJ-024) Week 43 — auto-extracted
+seedIfEmpty('PRJ-024_W43_2026', {
+  plan: 74.95, actual: 59.85,
+  disciplines: {
+      'Engineering': { plan: 99.62, actual: 89.66 },
+      'Procurement': { plan: 100.0, actual: 92.42 },
+      'Construction': { plan: 62.28, actual: 34.8 },
+      'Commissioning': { plan: 0.8, actual: 0.0 }
+    },
+  concerns: ['03 Oct -19.08 -2.79 03 Oct -16.13 -1.62',
+    '10 Oct -20.54 -1.46 10 Oct -18.22 -2.09 1. Detail drawing of (Lift Sump) at Holding pond & Emergency pond 18 Oct -23.51 -2.97 18 Oct -20.11 -1.89 2. Architecture drawing for Main Building and BOP (Updated) 25 Oct -26.42 -2.89 25 Oct 31 Oct -27.48 -1.06'],
+  activities: ['Bunker Surrounding : Pouring concrete for Beam and Slab EL.+13.80',
+    'Boiler: Insulation and fire brick work',
+    'FGT: Finish install Bag filter body and reaction tower.',
+    'STG : Pouring concrete for Slab EL.+7.30 m. : Pouring concrete for Column,Beam and Slab EL.+12.30 m. : Turbine deck – Pouring concrete Beam and Slab EL.+7.30 m. : Architecture work at Electrical rm.,Mezzanine cable rm.,DCS rm.'],
+});
+
+// ── Pak Beng (PRJ-026) Week 43 — auto-extracted
+seedIfEmpty('PRJ-026_W43_2026', {
+  plan: 8.48, actual: 8.48,
+  concerns: ['The summary report got Approval with comments. Regarding the Mekong Giant Catfish, which is a key',
+    'Fish Biomass concern for LTA, it was agreed through multi-party discussions that this species would be highlighted in',
+    '1 Summary report approved in August',
+    'Survey the survey report. Furthermore, the Concept Design Report for Fish Migration Facilities shall include at',
+    'least one passage designed to meet its migration requirements.',
+    'FMF (Final) Rev.3 was submitted on October 15. and are currently revising it based on comments from',
+    'the Owner and LTA. Regarding the water makeup system, we need to provide an additional alternative',
+    '2 FMF FMF report(final) approved in August',
+    'scheme (alongside the existing steel pipe proposal) for the Owner and LTA\'s decision. Additionally, power',
+    'generation calculations for 16 units have been supplemented.',
+    'The revisions based on OE\'s comments have been completed. We will further revise and improve the',
+    'Fish Swimmig',
+    '3 Approved in August Rev. 1 report in accordance with AFRY\'s advisory comments, and submit it to OE for review by October',
+    'The foundation excavation drawings for the Phase I downstream transverse cofferdam have been',
+    'approved. The structural drawings for the Phase I upstream transverse cofferdam have been approved',
+    '4 Cofferdam Construction will start in October with comments. The Upstream Longitudinal concrete cofferdam foundation excavation drawing have been',
+    'approved. The structural drawings for the upstream longitudinal RCC cofferdam have been approved with',
+    'The stability calculation reports for spillway wall has been approved,The stability calculation reports for',
+    'Stability partitiion wall has been approved with comments，The response to the OE comments on the Stability',
+    '5 Submit in batches'],
+  activities: [],
+});
+
+// ── Pak Lay (PRJ-025) Week 43 — auto-extracted
+seedIfEmpty('PRJ-025_W43_2026', {
+  plan: 6.71, actual: 8.55,
+  concerns: [],
+  activities: ['[EPC Hub Camp] Po r table house installation — 246 m2',
+    '[EPC Hub Camp] Backfilling — 17000 m3',
+    '[Labour Camp] Fence installation — 353 m',
+    '[Left Bank Aggregate & Batching System] Portable house installation — 96 m2',
+    '[Left Bank Aggregate & Batching System] Canopy installation — 250 m2',
+    '[Left Bank Aggregate & Batching System] Installation of belt conveyor（B5-B13） — 0.5 Item',
+    '[Left Bank Aggregate & Batching System] Installation of pipeline transportation system — 0.1 Item',
+    '[Access Road] Road #1 graded crushed stone construction — 120 m',
+    '[Access Road] Road #1 retaining wall concrete pouring for K0+610~670 — 55 m3',
+    '[Access Road] Road #2 slop excavation for K0~150 — 10000 m',
+    '[Access Road] Road #6 Drainage ditch construction — 400 m',
+    '[Right Bank Dam Abutment] Excavation(EL 260~253) — 4000 m3',
+    '[Right Bank Dam Abutment] Anchor bolt installation — 32 Item',
+    '[Right Bank Dam Abutment] Anchor bolt grouting — 85 Item',
+    '[Right Bank Dam Abutment] Concrete pouring for grid beam (EL260-253) — 1100 m3',
+    '[Quarry] Mining — 25000 m3',
+    '[Disposal Yard] D r ainage ditch stone cage stacking(Right bank) — 240 m',
+    '[Disposal Yard] Site cleaning(Left bank) — 15000 m2',
+    '[Navigation Lock Approach Channel] Upstream navigation lock excavation — 10000 m3',
+    '[Navigation Lock Approach Channel] Downstream navigation lock excavation — 10000 m3'],
+});
+
+// ── LNE (PRJ-005) Week 43 — auto-extracted
+seedIfEmpty('PRJ-005_W43_2026', {
+  plan: 100.0, actual: 100.0,
+  concerns: [],
+  activities: ['Project completed'],
+});
+
+// ── SSE (PRJ-006) Week 43 — auto-extracted
+seedIfEmpty('PRJ-006_W43_2026', {
+  plan: 100.0, actual: 100.0,
+  concerns: [],
+  activities: ['Project completed'],
+});
+
+// ── SDCE (PRJ-007) Week 43 — auto-extracted
+seedIfEmpty('PRJ-007_W43_2026', {
+  plan: 100.0, actual: 100.0,
+  concerns: [],
+  activities: ['Project completed'],
+});
+
+// ── TTT (PRJ-027) Week 43 — auto-extracted
+seedIfEmpty('PRJ-027_W43_2026', {
+  plan: 3.17, actual: 4.49,
+  disciplines: {
+      'Engineering': { plan: 33.91, actual: 35.58, wf: 5.53 },
+      'Procurement': { plan: 0.0, actual: 0.0, wf: 40.48 },
+      'Construction': { plan: 2.61, actual: 5.09, wf: 49.5 },
+      'Commissioning': { plan: 0.0, actual: 0.0, wf: 4.49 }
+    },
+  concerns: [],
+  activities: ['To be later'],
+});
+
+// ── GULF AC8 (PRJ-008) Week 43 — auto-extracted
+seedIfEmpty('PRJ-008_W43_2026', {
+  plan: 85.13, actual: 57.38,
+  scopes: {
+    'CBOP': { plan: 85.13, actual: 57.38 },
+    'TSA': { plan: 65.05, actual: 48.06 },
+    'Substation': { plan: 77.99, actual: 61.76 },
+    '115kV T/L': { plan: 70.0, actual: 97.31 },
+    'Terminal Substation': { plan: 91.04, actual: 84.99 }
+  },
+  concerns: [],
+  activities: ['[BOP(STECON)] Subgrade RW3',
+    '[BOP(STECON)] Select A RW1,RW2,RW3',
+    '[BOP(STECON)] Crush rock RW1',
+    '[BOP(STECON)] Rebar,FW installation WTG17,WTG11,WTG2,WTG3,WTG1',
+    '[BOP(STECON)] Lean concrete WTG1,WTG9,WTG10',
+    '[BOP(STECON)] Concrete foundation WTG11',
+    '[BOP(STECON)] Repairing,Backfilling WTG5,WTG07, WTG15',
+    '[BOP(STECON)] UG cable pulling RW1,RW17',
+    '[BOP(STECON)] Excavation for UG cable RW17',
+    '[BOP(STECON)] V ditch RW1,RW4,RW5,RW7RW7',
+    '[BOP(STECON)] Ductbank Cross box culvert 2ea',
+    '[BOP(STECON)] Box culver top slab concrete casting STA 5+215',
+    '[TSA (GOLDWIND)] Quarter rings grouting WTG6,12,13',
+    '[TSA (GOLDWIND)] WTG13 S6-S22 installation',
+    '[TSA (GOLDWIND)] WTG12 S1-S3 installation',
+    '[TSA (GOLDWIND)] WTG6 S1 installation',
+    '[Plant Substation(SIEMENS)] Conduit,HDPE ,Cable tray installation, window work and conduit,accessoris for lighting installation(Control building)',
+    '[Plant Substation(SIEMENS)] Switchgear individual test',
+    '[Plant Substation(SIEMENS)] 33kv STATCOM individual test',
+    '[Plant Substation(SIEMENS)] Generator roof beam work'],
+});
+
+// ── AL1 (Alpha 1) (PRJ-009) Week 43 — auto-extracted
+seedIfEmpty('PRJ-009_W43_2026', {
+  plan: 60.04, actual: 42.32,
+  scopes: {
+    'CBOP': {
+      plan: 60.04, actual: 42.32,
+      disciplines: {
+        'Engineering': { plan: 100.0, actual: 89.8 },
+        'Procurement': { plan: 78.0, actual: 49.4 },
+        'Construction': { plan: 58.99, actual: 41.59 }
+      }
+    },
+    'Substation': {
+      plan: 3.6, actual: 0.63,
+      disciplines: {
+        'Construction': { plan: 5.76, actual: 1.01 },
+        'Commissioning': { plan: 0.0, actual: 0.0 }
+      }
+    },
+    'TSA': { plan: 33.09, actual: 36.53 },
+    '115kV T/L': { plan: 86.92, actual: 90.69 }
+  },
+  concerns: ['[Transmission Line (ENCOM/SCT)] Highway no.41: Kindly expedite approval construction permit for Highway no.41. 4'],
+  activities: ['[BOP (PCZ/VAP)] Field density test for base course at west route Sta.3+600 to Sta.3+800.',
+    '[TSA (Goldwind)] Rebar cutting, bending for Foundation.',
+    '[TSA (Goldwind)] Formwork remove for WTG06 Foundation.',
+    '[TSA (Goldwind)] Rebars installation for WTG07 Foundation.',
+    '[TSA (Goldwind)] Inner formwork installation for WTG08 Foundation.',
+    '[Substation (SIEMENS)] Soil boring test.',
+    '[Transmission Line (ENCOM/SCT)] General work.'],
+});
+
+// ── AL2 (Alpha 2) (PRJ-010) Week 43 — auto-extracted
+seedIfEmpty('PRJ-010_W43_2026', {
+  plan: 67.18, actual: 67.38,
+  scopes: {
+    'CBOP': { plan: 67.18, actual: 67.38 },
+    'TSA': { plan: 38.32, actual: 37.95 },
+    'Substation': { plan: 36.57, actual: 16.74 },
+    '115kV T/L': { plan: 45.89, actual: 19.19 },
+    'Terminal Substation': { plan: 98.4, actual: 99.1 }
+  },
+  concerns: ['[T & L (ENCOM, INTERLINK)] Expedite and follow up the work permit install electrical pole at phetkasam road NO.4'],
+  activities: ['[CBOP (PCZ)] Subgrade = 18,925/18,925 (100.00%)',
+    '[CBOP (PCZ)] Subbase = 17, 393/18,925 (91.90%)',
+    '[CBOP (PCZ)] Base course = 9,479/18,925(50.09%)',
+    '[CBOP (PCZ)] Pipe and Box culvert Ongoing = 3 Completed =25/28',
+    '[CBOP (PCZ)] 33 kV Pole (12.20) = 578/841(68.73%)',
+    '[CBOP (PCZ)] Support bracket 456 /841(54.22)',
+    '[TSA (GOLD WIND)] Excavation for Hardstand Ongoing = 11 Completed =3/14',
+    '[TSA (GOLD WIND)] Excavation for Foundation Ongoing = 6 Completed =8/14',
+    '[TSA (GOLD WIND)] Lean Concrete Completed =7/14',
+    '[TSA (GOLD WIND)] Rebar Ongoing = 3 Completed =5/14',
+    '[TSA (GOLD WIND)] Concrete Foundation Ongoing = 1 Completed =3/14',
+    '[Substation (SIEMENS)] Concrete Foundation of Equipment in SWYD : Completed =43/48',
+    '[T & L (ENCOM, INTERLINK)] Concrete FD = 295/439(67.20%)',
+    '[T & L (ENCOM, INTERLINK)] Concrete Pole=221/466(47.42%)',
+    '[Terminal Substation (กบศ, DEMCO)] Civil Work : 100.00%',
+    '[Terminal Substation (กบศ, DEMCO)] Electrical Work : 100.00%',
+    '[Terminal Substation (กบศ, DEMCO)] Testing , Commissioning : 99.09%'],
+});
+
+// ── ECE (PRJ-011) Week 43 — auto-extracted
+seedIfEmpty('PRJ-011_W43_2026', {
+  plan: 99.05, actual: 96.26,
+  scopes: {
+    'CBOP': { plan: 99.05, actual: 96.26 },
+    'TSA': { plan: 55.79, actual: 52.45 },
+    'Substation': { plan: 43.84, actual: 22.65 },
+    '115kV T/L': { plan: 99.72, actual: 96.2 }
+  },
+  concerns: [],
+  activities: ['[CBOP (PCZ)] Continue to excavation and installation for 33kV Pole.',
+    '[CBOP (PCZ)] Continue to 33kV cable stringing.',
+    '[CBOP (PCZ)] Continue to punch clearing.',
+    '[TSA (Goldwind)] Continue to excavation work at WTG-08.',
+    '[TSA (Goldwind)] Continue to rebar installation at WTG-06, WTG- 10, WTG-11, WTG-12.',
+    '[TSA (Goldwind)] Continue to soil backfilling at WTG4.',
+    '[TSA (Goldwind)] Continue repair concrete at WTG-04, WTG-14.',
+    '[TSA (Goldwind)] Pouring concrete foundation at WTG-11',
+    '[TSA (Goldwind)] Continue to pre-assembly.',
+    '[TSA (Goldwind)] Continue to hybrid tower S2-S3 installation at WTG-02.',
+    '[Substation (SIEMENS)] Pouring concrete for ground beam control building.',
+    '[Substation (SIEMENS)] Pouring concrete for wall power transformer foundation.',
+    '[Substation (SIEMENS)] Continue to grounding work.',
+    '[Transmission Line (ENCOM/RSS2016)] Continue to cable Stringing work.'],
+});
+
+// ── GULF_Wayu (PRJ-012) Week 43 — auto-extracted
+seedIfEmpty('PRJ-012_W43_2026', {
+  plan: 95.17, actual: 77.25,
+  scopes: {
+    'CBOP': { plan: 95.17, actual: 77.25 },
+    'Substation': { plan: 7.79, actual: 7.21 }
+  },
+  concerns: ['[TSA (Goldwind)] The Aor.1 permit approval is currently behind schedule and does not align with the planned start date of the WTG foundation works on 1 June 2026.>>Done',
+    '[CBOP (PCZ)] Bridge and box culvert permit approval is pending. >>Done',
+    '[CBOP (PCZ)] The final COP document has not yet been approved, please expedite the approval process>>Done.'],
+  activities: ['[TSA (Goldwind)] Completed excavation work for WTG-02,WTG-12.',
+    '[TSA (Goldwind)] Pile cut-off work for WTG-04.',
+    '[TSA (Goldwind)] Piling work for WTG-07,WTG-08, WTG-09,WTG-11.',
+    '[TSA (Goldwind)] Soil improvement WTG-05.',
+    '[TSA (Goldwind)] Rebar installation work WTG-01,WTG-06.',
+    '[CBOP (PCZ)] Road work',
+    '[CBOP (PCZ)] NO activity. Bridge and Box culvert',
+    '[CBOP (PCZ)] Bridge NO.05 : Preparation of backfill for the approach slab.',
+    '[CBOP (PCZ)] Bridge No. 06 : NO activity.',
+    '[CBOP (PCZ)] Bridge NO.02A : Preparation piling work.',
+    '[CBOP (PCZ)] Bridge NO.10 : Concrete pouring abutment pier 4.',
+    '[CBOP (PCZ)] Electrical',
+    '[CBOP (PCZ)] NO activity.',
+    '[Substation (Siemens)] Control building',
+    '[Substation (Siemens)] Rebar and formwork footing.',
+    '[Substation (Siemens)] Concrete poring footing.',
+    '[Substation (Siemens)] Admin and Wherehouse.',
+    '[Substation (Siemens)] Completed pile cut-off.',
+    '[Substation (Siemens)] Switchyard',
+    '[Substation (Siemens)] Excavation work.'],
+});
 
 
 // ── Week 42/2026 — AUTO-GENERATED ──
@@ -25050,7 +25643,7 @@ saveData();
 
 // Init — always default to Week 24 / 2026 (seed data week)
 // ── AUTO: CURRENT WEEK ──
-currentWeek = 42; currentYear = 2026; saveData();
+currentWeek = 43; currentYear = 2026; saveData();
 // ── END CURRENT WEEK ──
 renderAll();
 // ── LNG Terminal (GMTP) (PRJ-001) Week 24 — auto-extracted
