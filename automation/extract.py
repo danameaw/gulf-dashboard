@@ -776,6 +776,12 @@ def _gmtp_matrix_rows(page):
     return out
 
 
+# "100.00 18.29 18.31 0.02": W.F. / Plan / Act. / Var. of an area's total row.
+_GMTP_AREA_TOTAL_ROW = re.compile(
+    r'(?:^|\s)100(?:\.0+)?\s+(\d{1,3}\.\d{1,3})\s+(\d{1,3}\.\d{1,3})\s+[+\-−]?\s*\d{1,3}\.\d{1,3}\s*$',
+    re.M)
+
+
 def _gmtp_scurve_sections(pdf):
     """
     Walk the section-3.2 S-Curve pages and read each one's "Plan / Actual :"
@@ -792,14 +798,24 @@ def _gmtp_scurve_sections(pdf):
                 if '3.2 s-curve' not in text.lower():
                     continue
                 mh = _GMTP_SCURVE_HEADING.search(text)
-                mv = _GMTP_PLAN_ACTUAL_CALLOUT.search(text)
-                if not mh or not mv:
-                    continue
-                plan, actual = _parse_pct(mv.group(1)), _parse_pct(mv.group(2))
-                if plan is None or actual is None:
+                if not mh:
                     continue
                 title = mh.group(2).strip()
                 kind  = _gmtp_section_kind(title)
+                mv = _GMTP_PLAN_ACTUAL_CALLOUT.search(text)
+                plan = actual = None
+                if mv:
+                    plan, actual = _parse_pct(mv.group(1)), _parse_pct(mv.group(2))
+                elif kind is None:
+                    # WR-069 (W48/2026) set the Marine Area callout vertically,
+                    # which the text layer scrambles to one glyph per line. The
+                    # area's own summary table still has a clean Overall row:
+                    # its label wraps, but it is the one row weighted 100.00.
+                    mo = _GMTP_AREA_TOTAL_ROW.search(text)
+                    if mo:
+                        plan, actual = _parse_pct(mo.group(1)), _parse_pct(mo.group(2))
+                if plan is None or actual is None:
+                    continue
                 if kind == 'overall':
                     overall_plan, overall_actual = plan, actual
                 elif kind:
