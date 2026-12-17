@@ -1796,7 +1796,13 @@ def extract_progress_ttt(pdf):
         for page in doc.pages:
             text = page.extract_text() or ''
             if TTT_SCURVE_PAGE.search(text):
-                page_text = text
+                # WR-027 (W49/2026) prints a vertical axis title in 2.3pt
+                # glyphs at the table's right edge; pdfplumber chains those
+                # into one "line" and merges the Engineering and Procurement
+                # rows character by character. Drop sub-4pt glyphs first.
+                legible = page.filter(lambda o: o.get('object_type') != 'char'
+                                      or (o.get('size') or 10) >= 4)
+                page_text = legible.extract_text() or text
                 # WR-025 (W47/2026) pasted the whole chart and table as an
                 # image: the page's only real text is its title.
                 if not TTT_OVERALL_ROW.search(text) and page.images:
